@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Web Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <!-- Spotify Logo -->
+      <div class="sidebar__logo">
+        <svg viewBox="0 0 168 50" xmlns="http://www.w3.org/2000/svg" aria-label="Spotify" role="img">
+          <path fill="#1DB954" d="M25 0C11.19 0 0 11.19 0 25s11.19 25 25 25 25-11.19 25-25S38.81 0 25 0zm11.46 36.07a1.56 1.56 0 01-2.14.52C28.46 33.01 21.09 32.2 12.41 34.18a1.555 1.555 0 01-.69-3.03c9.5-2.17 17.65-1.24 24.22 2.79a1.556 1.556 0 01.52 2.13zm3.06-6.8a1.947 1.947 0 01-2.68.64c-6.71-4.12-16.93-5.31-24.86-2.9a1.946 1.946 0 01-1.12-3.72c9.05-2.74 20.31-1.41 28.01 3.3a1.947 1.947 0 01.65 2.68zm.26-7.08C32.2 17.79 19.4 17.35 11.02 19.88a2.337 2.337 0 01-1.36-4.47c9.68-2.94 25.77-2.37 35.95 3.27a2.337 2.337 0 01-2.23 4.11z"/>
+          <path fill="#fff" d="M62.52 20.77c-3.86-.92-4.55-1.57-4.55-2.93 0-1.29 1.22-2.15 3.03-2.15 1.76 0 3.5.66 5.33 2.02a.4.4 0 00.56-.09l2.36-3.34a.4.4 0 00-.08-.55C66.91 12 64.36 11.15 62.05 11.15c-4.6 0-7.82 2.76-7.82 6.71 0 4.22 2.76 5.71 7.1 6.77 3.69.85 4.32 1.57 4.32 2.85 0 1.42-1.27 2.3-3.32 2.3-2.28 0-4.14-.77-6.22-2.57a.4.4 0 00-.57.04l-2.65 3.15a.4.4 0 00.04.56c2.37 2.1 5.29 3.21 8.3 3.21 4.99 0 8.22-2.7 8.22-6.89 0-3.54-2.12-5.39-7.13-6.51zm17.87-4.1c-2.28 0-4.16.9-5.56 2.68V17a.4.4 0 00-.4-.4h-4.13a.4.4 0 00-.4.4v21.6a.4.4 0 00.4.4h4.13a.4.4 0 00.4-.4v-6.83c1.4 1.67 3.28 2.49 5.56 2.49 4.13 0 8.31-3.19 8.31-8.8 0-5.6-4.18-8.79-8.31-8.79zm3.55 8.79c0 2.77-1.71 4.7-4.15 4.7-2.41 0-4.25-2.01-4.25-4.7 0-2.68 1.84-4.7 4.25-4.7 2.41 0 4.15 1.97 4.15 4.7zm10.94-12.26a2.7 2.7 0 100 5.4 2.7 2.7 0 000-5.4zm2.07 17.86V17a.4.4 0 00-.4-.4h-4.13a.4.4 0 00-.4.4v14.06a.4.4 0 00.4.4h4.13a.4.4 0 00.4-.4zm9.93-14.46c-5.02 0-8.94 3.83-8.94 8.79 0 4.9 3.89 8.71 8.87 8.71 5.04 0 8.97-3.81 8.97-8.71 0-4.96-3.9-8.79-8.9-8.79zm0 13.46c-2.52 0-4.35-1.98-4.35-4.67 0-2.72 1.79-4.73 4.28-4.73 2.55 0 4.38 1.98 4.38 4.73 0 2.69-1.8 4.67-4.31 4.67zm22.1-13.46c-2.28 0-4.16.9-5.56 2.68V17a.4.4 0 00-.4-.4h-4.13a.4.4 0 00-.4.4v21.6a.4.4 0 00.4.4h4.13a.4.4 0 00.4-.4v-6.83c1.4 1.67 3.28 2.49 5.56 2.49 4.13 0 8.31-3.19 8.31-8.8 0-5.6-4.18-8.79-8.31-8.79zm3.55 8.79c0 2.77-1.71 4.7-4.15 4.7-2.41 0-4.25-2.01-4.25-4.7 0-2.68 1.84-4.7 4.25-4.7 2.41 0 4.15 1.97 4.15 4.7zm14.07-9.19c-1.65 0-3.32.52-5.13 1.59V17a.4.4 0 00-.4-.4h-4.13a.4.4 0 00-.4.4v14.06a.4.4 0 00.4.4h4.13a.4.4 0 00.4-.4v-7.1c0-2.48 1.38-3.79 3.38-3.79 2.01 0 3.18 1.27 3.18 3.79v7.1a.4.4 0 00.4.4h4.13a.4.4 0 00.4-.4v-8.2c0-4.26-2.37-6.55-6.36-6.55z"/>
+        </svg>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__nav-item sidebar__nav-item--active">
+          <span class="sidebar__icon">
+            <!-- Home icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          </span>
+          <span>Home</span>
+        </a>
+        <a href="#" class="sidebar__nav-item">
+          <span class="sidebar__icon">
+            <!-- Search icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <span>Search</span>
+        </a>
+        <a href="#" class="sidebar__nav-item">
+          <span class="sidebar__icon">
+            <!-- Library icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+          </span>
+          <span>Your Library</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__divider"></div>
+
+      <!-- Library Quick Actions -->
+      <div class="sidebar__actions">
+        <a href="#" class="sidebar__nav-item">
+          <span class="sidebar__icon sidebar__icon--plus">
+            <!-- Plus icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          </span>
+          <span>Create Playlist</span>
+        </a>
+        <a href="#" class="sidebar__nav-item">
+          <span class="sidebar__icon sidebar__icon--liked">
+            <!-- Heart icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span>Liked Songs</span>
+        </a>
+      </div>
+
+      <div class="sidebar__divider"></div>
+
+      <!-- Playlist List -->
+      <nav class="sidebar__playlists" aria-label="Your playlists">
+        <a href="#" class="sidebar__playlist-item">Chill Vibes Mix</a>
+        <a href="#" class="sidebar__playlist-item">Workout Power</a>
+        <a href="#" class="sidebar__playlist-item">Late Night Drive</a>
+        <a href="#" class="sidebar__playlist-item">Jazz &amp; Soul Classics</a>
+        <a href="#" class="sidebar__playlist-item">Acoustic Sessions</a>
+        <a href="#" class="sidebar__playlist-item">Top Hits 2024</a>
+        <a href="#" class="sidebar__playlist-item">Deep Focus</a>
+        <a href="#" class="sidebar__playlist-item">Party Anthems</a>
+        <a href="#" class="sidebar__playlist-item">Sunday Morning</a>
+        <a href="#" class="sidebar__playlist-item">Road Trip Playlist</a>
+        <a href="#" class="sidebar__playlist-item">Electronic Pulse</a>
+        <a href="#" class="sidebar__playlist-item">Indie Discoveries</a>
+      </nav>
+
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="topbar__arrow-btn" aria-label="Go back">
+            <!-- Left arrow -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+          </button>
+          <button class="topbar__arrow-btn" aria-label="Go forward">
+            <!-- Right arrow -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+          </button>
+        </div>
+        <div class="topbar__right">
+          <button class="topbar__btn topbar__btn--premium">Explore Premium</button>
+          <button class="topbar__btn topbar__btn--install">
+            <!-- Device icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+            Install App
+          </button>
+          <button class="topbar__btn topbar__btn--signup">Sign Up</button>
+          <button class="topbar__btn topbar__btn--login">Log in</button>
+        </div>
+      </header>
+
+      <!-- ===== SCROLLABLE CONTENT ===== -->
+      <div class="content">
+       <center>
+    <h1 style="color: black;">Select Language</h1><br>
+
+    <select id="language" class="option">
+        <option value="index.html">ENGLISH</option>
+        <option value="tamil.html">Tamil</option>
+    </select><br>
+
+
+
+    <button onclick="changeLanguage()" class="button">Next</button>
+</center>
+
+<script>
+function changeLanguage() {
+    let language = document.getElementById("language").value;
+
+    if (language) {
+       window.location.href = language;
+    }
+}
+</script>
+        <!-- Greeting + Recently Played -->
+        <section class="section section--greeting">
+          <h1 class="greeting__title">Good Morning</h1>
+          <div class="recently-grid">
+
+            <a href="#" class="recent-card">
+              <div class="recent-card__img-wrap">
+                <img src="firstgood.jpg" alt="Chill Vibes Mix" loading="lazy" />
+              </div>
+              <span class="recent-card__title">Chill Vibes Mix</span>
+              <button class="recent-card__play" aria-label="Play Chill Vibes Mix">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </a>
+
+            <a href="#" class="recent-card">
+              <div class="recent-card__img-wrap">
+                <img src="secgood.jpg" alt="Top Hits 2024" loading="lazy" />
+              </div>
+              <span class="recent-card__title">Top Hits 2024</span>
+              <button class="recent-card__play" aria-label="Play Top Hits 2024">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </a>
+
+            <a href="#" class="recent-card">
+              <div class="recent-card__img-wrap">
+                <img src="thirdgood.webp" alt="Workout Power" loading="lazy" />
+              </div>
+              <span class="recent-card__title">Workout Power</span>
+              <button class="recent-card__play" aria-label="Play Workout Power">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </a>
+
+            <a href="#" class="recent-card">
+              <div class="recent-card__img-wrap">
+                <img src="fourthgood.jpg" alt="Jazz Classics" loading="lazy" />
+              </div>
+              <span class="recent-card__title">Jazz Classics</span>
+              <button class="recent-card__play" aria-label="Play Jazz Classics">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </a>
+
+            <a href="#" class="recent-card">
+              <div class="recent-card__img-wrap">
+                <img src="fifthgood.jpg" alt="Late Night Drive" loading="lazy" />
+              </div>
+              <span class="recent-card__title">Late Night Drive</span>
+              <button class="recent-card__play" aria-label="Play Late Night Drive">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </a>
+
+            <a href="#" class="recent-card">
+              <div class="recent-card__img-wrap">
+                <img src="sixgood.jpg" alt="Acoustic Sessions" loading="lazy" />
+              </div>
+              <span class="recent-card__title">Acoustic Sessions</span>
+              <button class="recent-card__play" aria-label="Play Acoustic Sessions">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Featured Playlists -->
+        <section class="section">
+          <div class="section__header">
+            <h2 class="section__title">Featured Playlists</h2>
+            <a href="#" class="section__see-all">See all</a>
+          </div>
+          <div class="cards-grid">
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="firstplay.jpeg" alt="Electric Pulse" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Electric Pulse">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Electric Pulse</p>
+              <p class="card__subtitle">Today's biggest electronic beats</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="secondplay.jpeg" alt="Neon Nights" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Neon Nights">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Neon Nights</p>
+              <p class="card__subtitle">Glow up your evening playlist</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="thirdplay.jpg" alt="Stage Light" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Stage Light">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Stage Light</p>
+              <p class="card__subtitle">Live performance energy</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="fourthplay.jpeg" alt="Crowd Surge" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Crowd Surge">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Crowd Surge</p>
+              <p class="card__subtitle">Songs that move the masses</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="fifthplay.jpeg" alt="Indie Sunrise" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Indie Sunrise">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Indie Sunrise</p>
+              <p class="card__subtitle">Fresh indie tracks to start your day</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="sixgood.jpg" alt="Festival Season" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Festival Season">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Festival Season</p>
+              <p class="card__subtitle">The ultimate outdoor experience</p>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Popular Albums -->
+        <section class="section">
+          <div class="section__header">
+            <h2 class="section__title">Popular Albums</h2>
+            <a href="#" class="section__see-all">See all</a>
+          </div>
+          <div class="cards-grid">
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="firstpop.jpg" alt="Midnight Reverie" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Midnight Reverie">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Midnight Reverie</p>
+              <p class="card__subtitle">Luna Ray</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/1389429/pexels-photo-1389429.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Afterglow" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Afterglow">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Afterglow</p>
+              <p class="card__subtitle">The Echo Band</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/1021876/pexels-photo-1021876.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Prism" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Prism">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Prism</p>
+              <p class="card__subtitle">Vivid Sound</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/167636/pexels-photo-167636.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="String Theory" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play String Theory">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">String Theory</p>
+              <p class="card__subtitle">Marcus Cole</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/1699161/pexels-photo-1699161.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Live &amp; Loud" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Live and Loud">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Live &amp; Loud</p>
+              <p class="card__subtitle">Steel Horizon</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/2426085/pexels-photo-2426085.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Ultraviolet" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Ultraviolet">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Ultraviolet</p>
+              <p class="card__subtitle">Nova Spectrum</p>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Popular Artists -->
+        <section class="section">
+          <div class="section__header">
+            <h2 class="section__title">Popular Artists</h2>
+            <a href="#" class="section__see-all">See all</a>
+          </div>
+          <div class="cards-grid">
+
+            <a href="#" class="card card--artist">
+              <div class="card__img-wrap card__img-wrap--circle">
+                <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Aria Stone" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Aria Stone">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Aria Stone</p>
+              <p class="card__subtitle">Artist</p>
+            </a>
+
+            <a href="#" class="card card--artist">
+              <div class="card__img-wrap card__img-wrap--circle">
+                <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Marcus Cole" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Marcus Cole">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Marcus Cole</p>
+              <p class="card__subtitle">Artist</p>
+            </a>
+
+            <a href="#" class="card card--artist">
+              <div class="card__img-wrap card__img-wrap--circle">
+                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Luna Ray" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Luna Ray">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Luna Ray</p>
+              <p class="card__subtitle">Artist</p>
+            </a>
+
+            <a href="#" class="card card--artist">
+              <div class="card__img-wrap card__img-wrap--circle">
+                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Sofia Vega" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Sofia Vega">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Sofia Vega</p>
+              <p class="card__subtitle">Artist</p>
+            </a>
+
+            <a href="#" class="card card--artist">
+              <div class="card__img-wrap card__img-wrap--circle">
+                <img src="https://images.pexels.com/photos/3783725/pexels-photo-3783725.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Jay Volta" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Jay Volta">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Jay Volta</p>
+              <p class="card__subtitle">Artist</p>
+            </a>
+
+            <a href="#" class="card card--artist">
+              <div class="card__img-wrap card__img-wrap--circle">
+                <img src="https://images.pexels.com/photos/2787341/pexels-photo-2787341.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Zara Bloom" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Zara Bloom">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Zara Bloom</p>
+              <p class="card__subtitle">Artist</p>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Recommended For You -->
+        <section class="section">
+          <div class="section__header">
+            <h2 class="section__title">Recommended For You</h2>
+            <a href="#" class="section__see-all">See all</a>
+          </div>
+          <div class="cards-grid">
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/3756766/pexels-photo-3756766.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Deep Roots" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Deep Roots">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Deep Roots</p>
+              <p class="card__subtitle">Because you liked Acoustic Sessions</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Drum &amp; Soul" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Drum and Soul">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Drum &amp; Soul</p>
+              <p class="card__subtitle">Because you liked Jazz Classics</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/4571569/pexels-photo-4571569.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Night Circuit" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Night Circuit">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Night Circuit</p>
+              <p class="card__subtitle">Because you liked Late Night Drive</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/1540406/pexels-photo-1540406.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Solar Flare" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Solar Flare">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Solar Flare</p>
+              <p class="card__subtitle">Because you liked Workout Power</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/1916821/pexels-photo-1916821.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Velvet Underground" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Velvet Underground">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Velvet Underground</p>
+              <p class="card__subtitle">Based on your recent plays</p>
+            </a>
+
+            <a href="#" class="card">
+              <div class="card__img-wrap">
+                <img src="https://images.pexels.com/photos/811838/pexels-photo-811838.jpeg?auto=compress&cs=tinysrgb&w=300&h=300&dpr=1" alt="Open Mic Nights" loading="lazy" />
+                <button class="card__play-btn" aria-label="Play Open Mic Nights">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+              </div>
+              <p class="card__title">Open Mic Nights</p>
+              <p class="card__subtitle">Based on your recent plays</p>
+            </a>
+
+          </div>
+        </section>
+
+      </div><!-- /content -->
+    </main>
+
+    <!-- ===== MUSIC PLAYER FOOTER ===== -->
+    <footer class="player">
+
+      <!-- Left: Now Playing Info -->
+      <div class="player__left">
+        <div class="player__thumb-wrap">
+          <img src="https://images.pexels.com/photos/1699161/pexels-photo-1699161.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&dpr=1" alt="Blinding Lights cover" class="player__thumb" />
+        </div>
+        <div class="player__song-info">
+          <span class="player__song-title">Blinding Lights</span>
+          <span class="player__artist-name">The Weeknd</span>
+        </div>
+        <button class="player__icon-btn player__icon-btn--active" aria-label="Like this song">
+          <!-- Heart icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </button>
+        <button class="player__icon-btn" aria-label="View current playlist">
+          <!-- List icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+        </button>
+      </div>
+
+      <!-- Center: Playback Controls + Progress Bar -->
+      <div class="player__center">
+        <div class="player__controls">
+          <button class="player__icon-btn" aria-label="Shuffle">
+            <!-- Shuffle icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+          </button>
+          <button class="player__icon-btn player__icon-btn--lg" aria-label="Previous track">
+            <!-- Skip previous icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button class="player__play-btn" aria-label="Play / Pause">
+            <!-- Play icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="player__icon-btn player__icon-btn--lg" aria-label="Next track">
+            <!-- Skip next icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+          </button>
+          <button class="player__icon-btn" aria-label="Repeat">
+            <!-- Repeat icon -->
+            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+          </button>
+        </div>
+        <div class="player__progress-row">
+          <span class="player__time">1:24</span>
+          <div class="player__progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+            <div class="player__progress-fill" style="width:35%"></div>
+            <div class="player__progress-knob" style="left:35%"></div>
+          </div>
+          <span class="player__time">3:20</span>
+        </div>
+      </div>
+
+      <!-- Right: Volume + Extra Controls -->
+      <div class="player__right">
+        <button class="player__icon-btn" aria-label="Queue">
+          <!-- Queue icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 18h13v-2H3v2zm0-5h10v-2H3v2zm0-7v2h13V6H3zm18 9.59L17.42 12 21 8.41 19.59 7l-5 5 5 5L21 15.59z"/></svg>
+        </button>
+        <button class="player__icon-btn" aria-label="Connect to a device">
+          <!-- Device icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+        </button>
+        <button class="player__icon-btn" aria-label="Volume">
+          <!-- Volume icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+        <div class="player__volume-bar">
+          <div class="player__volume-fill" style="width:68%"></div>
+          <div class="player__volume-knob" style="left:68%"></div>
+        </div>
+        <button class="player__icon-btn" aria-label="Full screen">
+          <!-- Fullscreen icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+      </div>
+
+    </footer>
+
+  </div><!-- /app -->
+
+</body>
+</html>
